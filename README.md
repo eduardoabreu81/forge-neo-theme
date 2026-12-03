@@ -4,6 +4,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Gradio](https://img.shields.io/badge/Gradio-4.x-orange)](https://gradio.app/)
+[![Version](https://img.shields.io/badge/Version-0.1.0-brightgreen)](https://github.com/eduardoabreu81/forge-neo-theme)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
@@ -19,12 +20,27 @@ without fighting it over the Extra Networks cards.
 
 ## 📋 Table of Contents
 
+- [What's New](#-whats-new)
 - [Features](#-features)
 - [Installation](#-installation)
 - [Modules](#-modules)
 - [Accent Color](#-accent-color)
 - [Compatibility with sd-civitai-browser-neo](#-compatibility-with-sd-civitai-browser-neo)
 - [Credits](#-credits)
+
+---
+
+## 🆕 What's New
+
+### v0.1.0 - First Release
+
+A modular visual theme for Forge Neo.
+
+- **Flat, modern card design** for the native Extra Networks grid (checkpoints, LoRAs)
+- **7 accent colors** plus custom hex, applied across buttons, links, tabs, sliders and every module
+- **Toggleable modules**: turn each restyled component on or off in Settings, no restart required
+- **3 base flavors**, auto-selected for Gradio 4, SD-UX or legacy Gradio
+- **Zero-conflict card styling**: steps aside when sd-civitai-browser-neo's own card theme is active
 
 ---
 
