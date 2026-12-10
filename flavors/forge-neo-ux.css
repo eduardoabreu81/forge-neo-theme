@@ -272,6 +272,7 @@ button.lg.tool::after {
 
 .progressDiv .progress {
   background: var(--fnt-accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fnt-accent) 65%, var(--fnt-mantle)), var(--fnt-accent));
   color: var(--fnt-shadow);
 }
 .dark .progressDiv,
