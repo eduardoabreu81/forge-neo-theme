@@ -4,7 +4,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Gradio](https://img.shields.io/badge/Gradio-4.x-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.1.0-brightgreen)](https://github.com/eduardoabreu81/forge-neo-theme)
+[![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/forge-neo-theme)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
@@ -32,6 +32,17 @@ without fighting it over the Extra Networks cards.
 ---
 
 ## 🆕 What's New
+
+### v0.2.0 - Brightness, Minimal Viewer and Custom CSS
+
+- **UI brightness slider** - lighten or darken the theme's backgrounds and panels from 50% to 150%, live. Text, accent color and your images stay as they are
+- **Image preview brightness slider** - brighten or dim images in the galleries, the image viewer and PNG Info, live. Display only: saved files are not changed
+- **Both sliders in the top bar** - add `fnt_ui_brightness` and `fnt_image_brightness` to Settings → User interface → Quicksettings list
+- **Minimal image viewer** (off by default) - black backdrop, and the viewer's buttons only show up under the pointer. Esc and the arrow keys still work
+- **Hide footer** (off by default) - removes the API / GitHub / version footer at the bottom of the page
+- **Custom CSS** - paste your own CSS in Settings; it loads after the theme and every module, so it wins ties
+- **Progress bar gradient** - the generation progress bar now fades from a deeper shade of your accent color to the accent itself
+- **README fixes** - the accent list now matches the Settings (rose instead of "default"), and module toggles are documented as applying on Reload UI
 
 ### v0.1.0 - First Release
 
