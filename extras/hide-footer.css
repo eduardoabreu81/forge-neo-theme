@@ -1,0 +1,4 @@
+/* === Extra: Hide Footer === */
+#footer {
+  display: none !important;
+}

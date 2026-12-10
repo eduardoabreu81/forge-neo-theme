@@ -25,6 +25,7 @@ without fighting it over the Extra Networks cards.
 - [Installation](#-installation)
 - [Modules](#-modules)
 - [Accent Color](#-accent-color)
+- [Brightness & Extras](#-brightness--extras)
 - [Compatibility with sd-civitai-browser-neo](#-compatibility-with-sd-civitai-browser-neo)
 - [Credits](#-credits)
 
@@ -38,7 +39,7 @@ A modular visual theme for Forge Neo.
 
 - **Flat, modern card design** for the native Extra Networks grid (checkpoints, LoRAs)
 - **7 accent colors** plus custom hex, applied across buttons, links, tabs, sliders and every module
-- **Toggleable modules**: turn each restyled component on or off in Settings, no restart required
+- **Toggleable modules**: turn each restyled component on or off in Settings, applied with a Reload UI (no server restart)
 - **3 base flavors**, auto-selected for Gradio 4, SD-UX or legacy Gradio
 - **Zero-conflict card styling**: steps aside when sd-civitai-browser-neo's own card theme is active
 
@@ -47,8 +48,8 @@ A modular visual theme for Forge Neo.
 ## 🎯 Features
 
 - **Flat, modern card design** for the native Extra Networks grid (checkpoints, LoRAs) — rounded corners, hover-reveal action row, blurred name pill
-- **7 accent colors** (default, blue, green, peach, pink, red, yellow) plus custom hex, applied across buttons, links, tabs, sliders, and every module
-- **Toggleable modules** — turn each restyled component on/off independently in Settings, no restart required
+- **7 accent colors** (blue, green, peach, pink, red, rose, yellow) plus custom hex, applied across buttons, links, tabs, sliders, and every module
+- **Toggleable modules** — turn each restyled component on/off independently in Settings, applied with a Reload UI (no server restart)
 - **3 base flavors** — auto-selected for Gradio 4, SD-UX, or legacy Gradio, so the right variables load for your setup
 - **Zero-conflict card styling** — automatically steps aside when sd-civitai-browser-neo's own card theme is active (see [Compatibility](#-compatibility-with-sd-civitai-browser-neo))
 
@@ -84,9 +85,26 @@ Theme → Enabled Modules**. All are enabled by default.
 
 ## 🎨 Accent Color
 
-Pick a preset (`default`, `blue`, `green`, `peach`, `pink`, `red`, `yellow`) or enter a
+Pick a preset (`blue`, `green`, `peach`, `pink`, `red`, `rose`, `yellow`) or enter a
 custom hex color in Settings — applies instantly across every module. Can also be set at
 launch with `--forge-neo-theme-accent <color>`.
+
+---
+
+## 🌗 Brightness & Extras
+
+Under **Settings → Forge Neo Theme**:
+
+| Option | What it does | Applies |
+|---|---|---|
+| UI Brightness (%) | Lightens or darkens the theme's backgrounds and surfaces (50–150%). Text, accent and images stay as they are | Live |
+| Image Preview Brightness (%) | Brightness of images in the galleries, the image viewer and PNG Info. Display only: saved files are untouched | Live |
+| Minimal Image Viewer | Black backdrop; the viewer's buttons only appear under the pointer | Reload UI |
+| Hide Footer | Hides the API / GitHub / version footer | Reload UI |
+| Custom CSS | Your own CSS, added after the theme and every module | Reload UI |
+
+Both brightness sliders can sit in the top bar: add `fnt_ui_brightness` and/or
+`fnt_image_brightness` under **Settings → User interface → Quicksettings list**.
 
 ---
 

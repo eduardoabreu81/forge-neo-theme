@@ -1,0 +1,30 @@
+/* === Extra: Minimal Image Viewer ===
+   Black backdrop, image fills the screen height, controls stay invisible
+   until the pointer is over them. Esc and the arrow keys keep working. */
+#lightboxModal {
+  background: #000 !important;
+  backdrop-filter: none !important;
+}
+#lightboxModal #modalImage {
+  max-height: 100vh;
+}
+#lightboxModal .modalControls {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#lightboxModal .modalControls:hover {
+  opacity: 1;
+}
+#lightboxModal .modalPrev,
+#lightboxModal .modalNext {
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+#lightboxModal .modalPrev:hover,
+#lightboxModal .modalNext:hover {
+  opacity: 1;
+}

@@ -35,7 +35,14 @@ ACCENTS = (
 )
 SCRIPT_PATH = Path(basedir())
 MODULES_DIR = SCRIPT_PATH / 'modules'
+EXTRAS_DIR = SCRIPT_PATH / 'extras'
 STYLE_CSS = SCRIPT_PATH / 'style.css'
+
+# Opt-in CSS snippets (off by default, unlike modules): option key -> file in extras/
+EXTRAS = {
+    'fnt_hide_footer': 'hide-footer.css',
+    'fnt_minimal_viewer': 'minimal-viewer.css',
+}
 
 
 # --- LOGGER ---
@@ -99,7 +106,7 @@ def select_base_css():
     """Select and return the appropriate base CSS file path"""
     if is_sd_ux():
         return SCRIPT_PATH / 'flavors/forge-neo-ux.css'
-    elif gr.__version__ >= '4.0.0':
+    elif int(gr.__version__.split('.')[0]) >= 4:
         return SCRIPT_PATH / 'flavors/forge-neo-gr4.css'
     else:
         return SCRIPT_PATH / 'flavors/forge-neo-legacy.css'
@@ -143,6 +150,20 @@ def append_active_modules():
                 with open(module_path, 'r', encoding='utf-8') as mod_file:
                     main_css.write(mod_file.read())
 
+def append_extras():
+    """Append the opt-in extras and, last of all, the user's custom CSS"""
+    with open(STYLE_CSS, 'a', encoding='utf-8') as main_css:
+        for option, filename in EXTRAS.items():
+            extra_path = EXTRAS_DIR / filename
+            if getattr(opts, option, False) and extra_path.is_file():
+                main_css.write(f"\n\n/* Extra: {extra_path.stem} */\n")
+                main_css.write(extra_path.read_text(encoding='utf-8'))
+
+        custom_css = (getattr(opts, 'fnt_custom_css', '') or '').strip()
+        if custom_css:
+            main_css.write("\n\n/* Custom CSS (Settings → Forge Neo Theme) */\n")
+            main_css.write(custom_css + "\n")
+
 def handle_cmd_accent():
     """Handle accent color selection from command line arguments"""
     if hasattr(cmd_opts, 'forge_neo_theme_accent') and cmd_opts.forge_neo_theme_accent:
@@ -167,6 +188,7 @@ def apply_theme():
     shutil.copy(select_base_css(), STYLE_CSS)
     update_accent_in_css()
     append_active_modules()
+    append_extras()
 
 
 def on_settings():
@@ -227,6 +249,75 @@ def on_settings():
             'automatically stays off whenever sd-civitai-browser-neo\'s own "CivitAI-style '
             'card theme" is turned on, so it is safe to leave enabled either way.'
         )
+    )
+
+    opts.add_option(
+        'fnt_ui_brightness',
+        OptionInfo(
+            default=100,
+            label='UI Brightness (%)',
+            component=gr.Slider,
+            component_args={'minimum': 50, 'maximum': 150, 'step': 5},
+            section=SECTION,
+            category_id='ui',
+        ).info(
+            'Lightens or darkens the theme\'s backgrounds and surfaces; text, accent and images are '
+            'left alone. Applies live. Add fnt_ui_brightness to Quicksettings for a top-bar slider.'
+        )
+    )
+
+    opts.add_option(
+        'fnt_image_brightness',
+        OptionInfo(
+            default=100,
+            label='Image Preview Brightness (%)',
+            component=gr.Slider,
+            component_args={'minimum': 50, 'maximum': 150, 'step': 5},
+            section=SECTION,
+            category_id='ui',
+        ).info(
+            'Brightness of images shown in the galleries, the image viewer and PNG Info. Display only: '
+            'saved files are not touched. Applies live. Add fnt_image_brightness to Quicksettings.'
+        )
+    )
+
+    opts.add_option(
+        'fnt_minimal_viewer',
+        OptionInfo(
+            default=False,
+            label='Minimal Image Viewer',
+            component=gr.Checkbox,
+            component_args={},
+            onchange=apply_theme,
+            section=SECTION,
+            category_id='ui',
+        ).info('Black backdrop; the viewer\'s buttons only appear under the pointer. Reload UI to apply')
+    )
+
+    opts.add_option(
+        'fnt_hide_footer',
+        OptionInfo(
+            default=False,
+            label='Hide Footer',
+            component=gr.Checkbox,
+            component_args={},
+            onchange=apply_theme,
+            section=SECTION,
+            category_id='ui',
+        ).info('Hides the API / GitHub / version footer at the bottom of the page. Reload UI to apply')
+    )
+
+    opts.add_option(
+        'fnt_custom_css',
+        OptionInfo(
+            default='',
+            label='Custom CSS',
+            component=gr.Textbox,
+            component_args={'lines': 8, 'max_lines': 40, 'placeholder': '#footer { opacity: 0.5; }'},
+            onchange=apply_theme,
+            section=SECTION,
+            category_id='ui',
+        ).info('Added after the theme and every module, so it wins ties. Reload UI to apply')
     )
 
     apply_theme()
