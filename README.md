@@ -44,15 +44,7 @@ without fighting it over the Extra Networks cards.
 - **Progress bar gradient** - the generation progress bar now fades from a deeper shade of your accent color to the accent itself
 - **README fixes** - the accent list now matches the Settings (rose instead of "default"), and module toggles are documented as applying on Reload UI
 
-### v0.1.0 - First Release
-
-A modular visual theme for Forge Neo.
-
-- **Flat, modern card design** for the native Extra Networks grid (checkpoints, LoRAs)
-- **7 accent colors** plus custom hex, applied across buttons, links, tabs, sliders and every module
-- **Toggleable modules**: turn each restyled component on or off in Settings, applied with a Reload UI (no server restart)
-- **3 base flavors**, auto-selected for Gradio 4, SD-UX or legacy Gradio
-- **Zero-conflict card styling**: steps aside when sd-civitai-browser-neo's own card theme is active
+Full version history: [Changelog](https://github.com/eduardoabreu81/forge-neo-theme/wiki/Changelog) on the wiki.
 
 ---
 
