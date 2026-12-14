@@ -132,7 +132,7 @@ here never touches `.card` / `.button-row` / `.actions` at all.
 
 ## 📄 Credits
 
-- **[anxety-theme](https://github.com/anxety-solo/anxety-theme)** by anxety-solo — this
+- **anxety-theme** by anxety-solo (no longer on GitHub) — this
   extension is a structural fork: the flavor+modules architecture, the settings assembly
   script, and most module CSS are ported directly from their work (MIT licensed). Full credit
   for the original design goes to them.
